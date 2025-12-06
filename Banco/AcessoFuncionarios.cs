@@ -1,6 +1,8 @@
 ﻿using System.Windows.Forms;
 using System.Data.SqlServerCe;
 using System.Data;
+using CrudSimples.Entities;
+using System;
 namespace CrudSimples.Banco
 {
     internal class AcessoFuncionarios
@@ -20,7 +22,31 @@ namespace CrudSimples.Banco
 
                 adptador.Fill(tabela);
                 dgv.DataSource = tabela;
-            } 
+            }
+        }
+        public void AdicionarFuncionarios(Funcionario func)
+        {
+            using (SqlCeConnection con = new SqlCeConnection(sql))
+            {
+                con.Open();
+
+                string comandoAdicionar = "INSERT INTO Funcionarios (Nome, Email, Telefone, Sexo, Setor, TipoDeContrato, DataDeCadastro, DataDeAtualizacao) VALUES (@Nome, @Email, @Telefone, @Sexo, @Setor, @TipoDeContrato, @DataDeCadastro, @DataDeAtualizacao)";
+
+                SqlCeCommand comando = new SqlCeCommand(comandoAdicionar, con);
+
+                comando.Parameters.AddWithValue("@Nome", func.Nome);
+                comando.Parameters.AddWithValue("@Email", func.Email);
+                comando.Parameters.AddWithValue("@Telefone", func.Telefone);
+                comando.Parameters.AddWithValue("@Sexo", func.Sexo);
+                comando.Parameters.AddWithValue("@Setor", func.Setor);
+                comando.Parameters.AddWithValue("@TipoDeContrato", func.TipoDeContrato);
+                comando.Parameters.AddWithValue("@DataDeCadastro", func.DataDeCadastro);
+
+                // SE NÃO HOUVER ATUALIZAÇÃO, PODE SER NULO
+                comando.Parameters.AddWithValue("@DataDeAtualizacao", func.DataDeAtualizacao.HasValue ? func.DataDeAtualizacao.Value : (object)DBNull.Value);
+
+                comando.ExecuteNonQuery(); // EXECUTA O INSERT
+            }
         }
     }
 }

@@ -129,6 +129,10 @@
             // cbSexo
             // 
             this.cbSexo.FormattingEnabled = true;
+            this.cbSexo.Items.AddRange(new object[] {
+            "MASCULINO",
+            "FEMININO",
+            "OUTRO"});
             this.cbSexo.Location = new System.Drawing.Point(424, 204);
             this.cbSexo.Name = "cbSexo";
             this.cbSexo.Size = new System.Drawing.Size(121, 21);
@@ -137,6 +141,10 @@
             // cbContrato
             // 
             this.cbContrato.FormattingEnabled = true;
+            this.cbContrato.Items.AddRange(new object[] {
+            "CLT",
+            "PJ",
+            "AUT"});
             this.cbContrato.Location = new System.Drawing.Point(322, 204);
             this.cbContrato.Name = "cbContrato";
             this.cbContrato.Size = new System.Drawing.Size(50, 21);
@@ -145,6 +153,16 @@
             // cbSetor
             // 
             this.cbSetor.FormattingEnabled = true;
+            this.cbSetor.Items.AddRange(new object[] {
+            "Logistica",
+            "Manutencao",
+            "Vendas",
+            "Financeiro",
+            "RH",
+            "Seguranca",
+            "TI",
+            "SAC",
+            "Diretoria"});
             this.cbSetor.Location = new System.Drawing.Point(424, 288);
             this.cbSetor.Name = "cbSetor";
             this.cbSetor.Size = new System.Drawing.Size(121, 21);
@@ -170,6 +188,7 @@
             this.btnSalvar.Size = new System.Drawing.Size(90, 40);
             this.btnSalvar.TabIndex = 14;
             this.btnSalvar.UseVisualStyleBackColor = true;
+            this.btnSalvar.Click += new System.EventHandler(this.btnSalvarClick);
             // 
             // TelaCadastro
             // 
