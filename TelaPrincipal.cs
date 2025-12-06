@@ -1,4 +1,5 @@
 ﻿
+using CrudSimples.Banco;
 using System.Windows.Forms;
 
 namespace CrudSimples
@@ -8,6 +9,13 @@ namespace CrudSimples
         public TelaPrincipal()
         {
             InitializeComponent();
+            
+        }
+
+        private void TelaPrincipal_Load(object sender, System.EventArgs e)
+        {
+            AcessoFuncionarios acessoFunc = new AcessoFuncionarios();
+            acessoFunc.CarregarDados(dgvTabela);
         }
     }
 }

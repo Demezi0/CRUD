@@ -10,3 +10,5 @@ C:\Users\Demezio\Documents\CRUD\CrudSimples\obj\Debug\CrudSimples.csproj.CoreCom
 C:\Users\Demezio\Documents\CRUD\CrudSimples\obj\Debug\CrudSimples.exe
 C:\Users\Demezio\Documents\CRUD\CrudSimples\obj\Debug\CrudSimples.pdb
 C:\Users\Demezio\Documents\CRUD\CrudSimples\obj\Debug\CrudSimples.exe.config
+C:\Users\Demezio\Documents\CRUD\CrudSimples\bin\Debug\System.Data.SqlServerCe.dll
+C:\Users\Demezio\Documents\CRUD\CrudSimples\obj\Debug\CrudSimp.25F1A44A.Up2Date
