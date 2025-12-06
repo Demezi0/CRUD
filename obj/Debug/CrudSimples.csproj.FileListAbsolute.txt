@@ -12,3 +12,4 @@ C:\Users\Demezio\Documents\CRUD\CrudSimples\obj\Debug\CrudSimples.pdb
 C:\Users\Demezio\Documents\CRUD\CrudSimples\obj\Debug\CrudSimples.exe.config
 C:\Users\Demezio\Documents\CRUD\CrudSimples\bin\Debug\System.Data.SqlServerCe.dll
 C:\Users\Demezio\Documents\CRUD\CrudSimples\obj\Debug\CrudSimp.25F1A44A.Up2Date
+C:\Users\Demezio\Documents\CRUD\CrudSimples\obj\Debug\CrudSimples.TelaCadastro.resources
