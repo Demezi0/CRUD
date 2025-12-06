@@ -98,7 +98,6 @@
   <ItemGroup>
     <None Include="App.config" />
   </ItemGroup>
-  <ItemGroup />
   <ItemGroup>
     <Content Include="Banco\FuncionariosDB.sdf">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>

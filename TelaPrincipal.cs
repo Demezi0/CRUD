@@ -12,7 +12,7 @@ namespace CrudSimples
         public TelaPrincipal()
         {
             InitializeComponent();
-            
+
         }
 
         private void TelaPrincipal_Load(object sender, System.EventArgs e)
@@ -30,14 +30,14 @@ namespace CrudSimples
             // QUANDO ESSE EVENTO ACONTECER, EXECUTE ESSE CÓDIGO...
             telaCadastro.FuncionariosAtualizados += () =>
             {
-                acessoFunc.CarregarDados(dgvTabela); 
+                acessoFunc.CarregarDados(dgvTabela);
             };
             telaCadastro.Show();
         }
 
         private void btnEditarClick(object sender, System.EventArgs e)
         {
-           if(dgvTabela.CurrentRow != null)
+            if (dgvTabela.CurrentRow != null)
             {
                 // PEGA O ID DA LINHA SELECIONADA 
                 int id = Convert.ToInt32(dgvTabela.CurrentRow.Cells["Id"].Value);
@@ -60,6 +60,26 @@ namespace CrudSimples
                 AcessoFuncionarios acessoFunc = new AcessoFuncionarios();
                 acessoFunc.CarregarDados(dgvTabela);
 
+            }
+        }
+
+        private void btnExcluirClick(object sender, EventArgs e)
+        {
+            if (dgvTabela.CurrentRow != null)
+            {
+                int id = Convert.ToInt32(dgvTabela.CurrentRow.Cells["Id"].Value);
+                Funcionario func = new Funcionario
+                {
+                    Id = id
+                };
+
+                AcessoFuncionarios acessoFunc = new AcessoFuncionarios();
+                acessoFunc.RemoverFuncionarios(func);
+                acessoFunc.CarregarDados(dgvTabela);
+            }
+            else
+            {
+                MessageBox.Show("Slecione um funcionario");
             }
         }
     }

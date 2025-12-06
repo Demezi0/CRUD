@@ -20,6 +20,9 @@ namespace CrudSimples
             cbSexo.DataSource = Enum.GetValues(typeof(Sexo));
             cbSetor.DataSource = Enum.GetValues(typeof(Setor));
             cbContrato.DataSource = Enum.GetValues(typeof(TipoDeContrato));
+            cbSexo.SelectedItem = null;
+            cbSetor.SelectedIndex = - 1;
+            cbContrato.SelectedIndex = -1;
         }
         internal TelaCadastro(Funcionario func)
         {

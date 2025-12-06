@@ -3,11 +3,13 @@ using System.Data.SqlServerCe;
 using System.Data;
 using CrudSimples.Entities;
 using System;
+using System.Security.Cryptography.X509Certificates;
+using System.Security.Policy;
 namespace CrudSimples.Banco
 {
     internal class AcessoFuncionarios
     {
-        string sql = @"Data Source=C:\\Users\\Demezio\\Documents\\CRUD\\CrudSimples\\Banco\\FuncionariosDB.sdf";
+        string sql = @"Data Source=C:\Users\Demezio\Documents\CRUD\CrudSimples\Banco\FuncionariosDB.sdf";
         public void CarregarDados(DataGridView dgv)
         {
             using (SqlCeConnection con = new SqlCeConnection(sql))
@@ -67,6 +69,23 @@ namespace CrudSimples.Banco
                     comando.Parameters.AddWithValue("@DataDeAtualizacao", DateTime.Now);
                     comando.Parameters.AddWithValue(@"Id", func.Id);
 
+                    comando.ExecuteNonQuery();
+                }
+            }
+
+            
+        }
+        public void RemoverFuncionarios(Funcionario func)
+        {
+            using (SqlCeConnection con = new SqlCeConnection(sql))
+            {
+                con.Open();
+
+                string comandoRemover = "DELETE FROM Funcionarios WHERE Id = @Id";
+
+                using (SqlCeCommand comando = new SqlCeCommand(comandoRemover, con))
+                {
+                    comando.Parameters.AddWithValue("Id", func.Id);
                     comando.ExecuteNonQuery();
                 }
             }
