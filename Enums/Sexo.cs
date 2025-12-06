@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace CrudSimples.Enums
+﻿namespace Enums
 {
-    internal class Sexo
+    public enum Sexo : int
     {
+        M = 0,
+        F = 1,
+        O = 2,
     }
 }

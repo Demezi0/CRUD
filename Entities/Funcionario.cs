@@ -16,7 +16,7 @@ namespace CrudSimples.Entities
         [Required]
         public Sexo Sexo { get; set; }
         [Required]
-        public string Setor { get; set; }
+        public Setor Setor { get; set; }
         [Required]
         public TipoDeContrato TipoDeContrato { get; set; }
         [Required]

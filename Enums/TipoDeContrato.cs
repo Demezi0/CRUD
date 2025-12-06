@@ -1,12 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace CrudSimples.Enums
+﻿namespace Enums
 {
-    internal class TipoDeContrato
+    public enum TipoDeContrato : int
     {
+        CLT = 0,
+        PJ = 1,
+        AUT = 2,
     }
 }

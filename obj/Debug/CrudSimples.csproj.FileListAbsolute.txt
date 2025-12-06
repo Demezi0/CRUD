@@ -1,0 +1,12 @@
+C:\Users\Demezio\Documents\CRUD\CrudSimples\bin\Debug\Banco\FuncionariosDB.sdf
+C:\Users\Demezio\Documents\CRUD\CrudSimples\bin\Debug\CrudSimples.exe.config
+C:\Users\Demezio\Documents\CRUD\CrudSimples\bin\Debug\CrudSimples.exe
+C:\Users\Demezio\Documents\CRUD\CrudSimples\bin\Debug\CrudSimples.pdb
+C:\Users\Demezio\Documents\CRUD\CrudSimples\obj\Debug\CrudSimples.csproj.AssemblyReference.cache
+C:\Users\Demezio\Documents\CRUD\CrudSimples\obj\Debug\CrudSimples.Properties.Resources.resources
+C:\Users\Demezio\Documents\CRUD\CrudSimples\obj\Debug\CrudSimples.TelaPrincipal.resources
+C:\Users\Demezio\Documents\CRUD\CrudSimples\obj\Debug\CrudSimples.csproj.GenerateResource.cache
+C:\Users\Demezio\Documents\CRUD\CrudSimples\obj\Debug\CrudSimples.csproj.CoreCompileInputs.cache
+C:\Users\Demezio\Documents\CRUD\CrudSimples\obj\Debug\CrudSimples.exe
+C:\Users\Demezio\Documents\CRUD\CrudSimples\obj\Debug\CrudSimples.pdb
+C:\Users\Demezio\Documents\CRUD\CrudSimples\obj\Debug\CrudSimples.exe.config
