@@ -8,105 +8,59 @@ namespace CrudSimples
 {
     public partial class TelaCadastro : Form
     {
+        private Funcionario funcionario;
         public TelaCadastro()
         {
             InitializeComponent();
             lblTitulo.Size = new System.Drawing.Size(200, 50);
         }
+        private void TelaCadastro_Load(object sender, EventArgs e)
+        {
+            // Preenche com os valores do enum
+            cbSexo.DataSource = Enum.GetValues(typeof(Sexo));
+            cbSetor.DataSource = Enum.GetValues(typeof(Setor));
+            cbContrato.DataSource = Enum.GetValues(typeof(TipoDeContrato));
+        }
+        internal TelaCadastro(Funcionario func)
+        {
+            InitializeComponent();
+            funcionario = func;
+            tbNome.Text = funcionario.Nome;
+            tbEmail.Text = funcionario.Email;
+            tbTelefone.Text = funcionario.Telefone;
+            cbSexo.SelectedItem = funcionario.Sexo.ToString();
+            cbSetor.SelectedItem = funcionario.Setor.ToString();
+            cbContrato.SelectedItem = funcionario.TipoDeContrato.ToString();
+        }
 
+        // CRIA UM EVENTO
         public event Action FuncionariosAtualizados;
         private void btnSalvarClick(object sender, System.EventArgs e)
         {
             AcessoFuncionarios dados = new AcessoFuncionarios();
-            Funcionario func = new Funcionario();
+            Funcionario func = funcionario ?? new Funcionario();
 
             // ADICIONANDO OS VALORES AOS FUNCIONARIOS
             func.Nome = tbNome.Text;
             func.Email = tbEmail.Text;
             func.Telefone = tbTelefone.Text;
-
-            if (cbSexo.SelectedItem == "MASCULINO")
+            func.Sexo = (Sexo)cbSexo.SelectedItem;
+            func.Setor = (Setor)cbSetor.SelectedItem;
+            func.TipoDeContrato = (TipoDeContrato)cbContrato.SelectedItem;
+            
+            if (func.Id == 0)
             {
-                func.Sexo = Sexo.M;
-            }
-            else if (cbSexo.SelectedItem == "FEMININO")
-            {
-                func.Sexo = Sexo.F;
-            }
-            else if (cbSexo.SelectedItem == "OUTRO")
-            {
-                func.Sexo = Sexo.O;
+                func.DataDeCadastro = DateTime.Now;
+                func.DataDeAtualizacao = null;
+                dados.AdicionarFuncionarios(func);
             }
             else
             {
-                MessageBox.Show("Defina um gênero para prosseguir");
-                return;
+                func.DataDeAtualizacao = DateTime.Now;
+                dados.AtualizarFuncionarios(func);
             }
 
-            if (cbSetor.SelectedItem == "Logistica")
-            {
-                func.Setor = Setor.Logistica;
-            }
-            else if (cbSetor.SelectedItem == "Manutencao")
-            {
-                func.Setor = Setor.Manutencao;
-            }
-            else if (cbSetor.SelectedItem == "Vendas")
-            {
-                func.Setor = Setor.Vendas;
-            }
-            else if (cbSetor.SelectedItem == "Financeiro")
-            {
-                func.Setor = Setor.Financeiro;
-            }
-            else if (cbSetor.SelectedItem == "RH")
-            {
-                func.Setor = Setor.RH;
-            }
-            else if (cbSetor.SelectedItem == "Seguranca")
-            {
-                func.Setor = Setor.Seguranca;
-            }
-            else if (cbSetor.SelectedItem == "TI")
-            {
-                func.Setor = Setor.TecnologiaInformacao;
-            }
-            else if (cbSetor.SelectedItem == "SAC")
-            {
-                func.Setor = Setor.SAC;
-            }
-            else if (cbSetor.SelectedItem == "Diretoria")
-            {
-                func.Setor = Setor.Diretoria;
-            }
-            else
-            {
-                MessageBox.Show("Selecione um setor para poder proseguir");
-                return;
-            }
-
-            if (cbContrato.SelectedItem == "CLT")
-            {
-                func.TipoDeContrato = TipoDeContrato.CLT;
-            }
-            else if (cbContrato.SelectedItem == "PJ")
-            {
-                func.TipoDeContrato = TipoDeContrato.PJ;
-            }
-            else if (cbContrato.SelectedItem == "AUT")
-            {
-                func.TipoDeContrato = TipoDeContrato.AUT;
-            }
-            else
-            {
-                MessageBox.Show("Selecione um tipo de contrato para prosseguir");
-                return;
-            }
-
-            func.DataDeCadastro = DateTime.Now;
-            func.DataDeAtualizacao = null;
-
-            dados.AdicionarFuncionarios(func);
+            // SE ALGUÉM ESTIVER ESCRITO NESSE EVENTO
             FuncionariosAtualizados?.Invoke();
             this.Close();
         }

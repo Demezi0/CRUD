@@ -48,5 +48,28 @@ namespace CrudSimples.Banco
                 comando.ExecuteNonQuery(); // EXECUTA O INSERT
             }
         }
+        public void AtualizarFuncionarios(Funcionario func)
+        {
+            using (SqlCeConnection con = new SqlCeConnection(sql))
+            {
+                con.Open();
+
+                string comandoAtualizacao = "UPDATE Funcionarios SET Nome = @Nome, Email = @Email, Telefone = @Telefone, Sexo = @Sexo, Setor = @Setor, TipoDeContrato = @TipoDeContrato, DataDeAtualizacao = @DataDeAtualizacao WHERE Id = @Id";
+
+                using (SqlCeCommand comando = new SqlCeCommand(comandoAtualizacao, con))
+                {
+                    comando.Parameters.AddWithValue("@Nome", func.Nome);
+                    comando.Parameters.AddWithValue("@Email", func.Email);
+                    comando.Parameters.AddWithValue("@Telefone", func.Telefone);
+                    comando.Parameters.AddWithValue("@Sexo", func.Sexo);
+                    comando.Parameters.AddWithValue("@Setor", func.Setor);
+                    comando.Parameters.AddWithValue("@TipoDeContrato", func.TipoDeContrato);
+                    comando.Parameters.AddWithValue("@DataDeAtualizacao", DateTime.Now);
+                    comando.Parameters.AddWithValue(@"Id", func.Id);
+
+                    comando.ExecuteNonQuery();
+                }
+            }
+        }
     }
 }
