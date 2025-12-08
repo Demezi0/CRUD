@@ -3,8 +3,6 @@ using System.Data.SqlServerCe;
 using System.Data;
 using CrudSimples.Entities;
 using System;
-using System.Security.Cryptography.X509Certificates;
-using System.Security.Policy;
 namespace CrudSimples.Banco
 {
     internal class AcessoFuncionarios
